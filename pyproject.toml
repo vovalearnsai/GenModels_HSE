@@ -1,0 +1,58 @@
+[project]
+name = "genmodels-hse"
+version = "0.1.0"
+description = "HSE Generative Models course: homeworks and seminars"
+readme = "README.md"
+authors = [
+    { email = "ziniov.v@yandex.ru" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # core DL (CUDA 13 wheels, see [tool.uv.sources])
+    "torch==2.14.*",
+    # HF stack
+    "transformers>=4.56",
+    "datasets>=4.0",
+    "huggingface-hub>=0.34",
+    "accelerate>=1.10",
+    "sentencepiece>=0.2",
+    "protobuf>=5.0",
+    # metrics
+    "evaluate>=0.4",
+    "jiwer>=4.0",
+    "torcheval>=0.0.7",
+    # audio / data
+    "soundfile>=0.13",
+    "soxr>=0.5",  # resampling 44.1k -> 16k (torchaudio has no cu130 wheels for torch>=2.12)
+    "pandas>=2.2",
+    "requests>=2.32",
+    "tqdm>=4.66",
+    # LLM APIs for dataset generation (step 3)
+    "google-genai>=1.30",
+    "groq>=0.30",
+    "python-dotenv>=1.1",
+    # notebooks
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+    "matplotlib>=3.9",
+    "num2words>=0.5.14",
+    "peft>=0.21.0",
+    "scikit-learn>=1.9.1",
+]
+
+[dependency-groups]
+dev = [
+    "jupytext>=1.17",
+    "nbclient>=0.11.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

@@ -1,1 +1,16 @@
 .DS_Store
+
+# secrets
+.env
+
+# python / uv
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# homework artifacts (audio, datasets, checkpoints)
+Homeworks/**/audio/
+Homeworks/**/*.wav
+Homeworks/**/checkpoints/
+Homeworks/**/models/
+Homeworks/**/wandb/
